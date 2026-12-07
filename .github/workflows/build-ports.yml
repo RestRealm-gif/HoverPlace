@@ -1,0 +1,44 @@
+name: Build HoverPlace ports
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'ports/**'
+      - '.github/workflows/build-ports.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        minecraft: ["1.20.1", "1.20.4", "1.21.1", "1.21.4", "1.21.8", "1.21.10", "1.21.11"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            17
+            21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+
+      - name: Compile and remap
+        run: gradle -p ports/${{ matrix.minecraft }} clean build --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hoverplace-${{ matrix.minecraft }}
+          path: |
+            ports/${{ matrix.minecraft }}/build/libs/*.jar
+            !ports/${{ matrix.minecraft }}/build/libs/*-sources.jar
+          if-no-files-found: error
