@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "house.restrealm.hoverplace.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PlacementMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

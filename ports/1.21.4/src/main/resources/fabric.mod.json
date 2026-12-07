@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "hoverplace",
+  "version": "0.1.0+1.21.4",
+  "name": "HoverPlace",
+  "description": "Place blocks against interactive blocks while flying in Creative without holding sneak.",
+  "authors": [
+    "Hagato"
+  ],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "house.restrealm.hoverplace.HoverPlaceClient"
+    ]
+  },
+  "mixins": [
+    "hoverplace.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "icon": "assets/hoverplace/icon.png"
+}
